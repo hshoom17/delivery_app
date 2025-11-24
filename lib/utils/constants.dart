@@ -2,9 +2,45 @@ import 'package:flutter/material.dart';
 
 class AppConstants {
   // API Configuration
-  static const String baseUrl = 'https://your-api-endpoint.com/api';
-  static const String loginEndpoint = '/auth/login';
-  static const String registerEndpoint = '/auth/register';
+  // 
+  // IMPORTANT: Configure the baseUrl based on your testing environment:
+  //
+  // 1. Android Emulator: Use 'http://10.0.2.2:8000/api'
+  //    - 10.0.2.2 is a special alias that points to localhost on your host machine
+  //
+  // 2. iOS Simulator: Use 'http://localhost:8000/api' or 'http://127.0.0.1:8000/api'
+  //
+  // 3. Physical Device (Android/iOS): Use your computer's IP address
+  //    - Find your IP: Windows (ipconfig), Mac/Linux (ifconfig)
+  //    - Format: 'http://192.168.1.X:8000/api' (replace X with your IP)
+  //    - Ensure your phone and computer are on the same WiFi network
+  //    - Ensure your firewall allows connections on port 8000
+  //
+  // 4. Laravel Server Setup:
+  //    - Make sure Laravel is running: php artisan serve
+  //    - Default Laravel port is 8000
+  //    - Verify CORS is configured in config/cors.php
+  //    - Test the API endpoint: http://[your-base-url]/api/foods
+  //
+  static const String baseUrl = 'http://10.0.2.2:8000/api';
+  
+  // Auth Endpoints
+  static const String loginEndpoint = '/login';
+  static const String registerEndpoint = '/register';
+  static const String logoutEndpoint = '/logout';
+  static const String userEndpoint = '/user';
+  
+  // Restaurant Endpoints
+  static const String restaurantsEndpoint = '/restaurants';
+  
+  // Food Endpoints
+  static const String foodsEndpoint = '/foods';
+  
+  // Order Endpoints
+  static const String ordersEndpoint = '/orders';
+  
+  // Category Endpoints
+  static const String categoriesEndpoint = '/categories';
   
   // App Colors - Red-Orange Theme
   static const Color primaryGreen = Color(0xFFFF6B35); // Red-orange primary

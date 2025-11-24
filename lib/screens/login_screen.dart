@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../utils/constants.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/custom_button.dart';
 import '../providers/auth_provider.dart';
 import 'register_screen.dart';
+import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -42,8 +44,11 @@ class _LoginScreenState extends State<LoginScreen> {
           backgroundColor: AppConstants.successGreen,
         ),
       );
-      // TODO: Navigate to main app screen
-      // Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => HomeScreen()));
+      // Navigate to home screen
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+      );
     }
   }
 
@@ -124,12 +129,33 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
                               IconButton(
+                                onPressed: () async {
+                                  await Clipboard.setData(ClipboardData(text: authProvider.errorMessage!));
+                                  if (mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text('Error message copied to clipboard'),
+                                        duration: Duration(seconds: 2),
+                                        backgroundColor: AppConstants.successGreen,
+                                      ),
+                                    );
+                                  }
+                                },
+                                icon: const Icon(
+                                  Icons.copy,
+                                  color: AppConstants.errorRed,
+                                  size: 16,
+                                ),
+                                tooltip: 'Copy error message',
+                              ),
+                              IconButton(
                                 onPressed: () => authProvider.clearError(),
                                 icon: const Icon(
                                   Icons.close,
                                   color: AppConstants.errorRed,
                                   size: 16,
                                 ),
+                                tooltip: 'Dismiss error',
                               ),
                             ],
                           ),
